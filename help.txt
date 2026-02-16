@@ -1,0 +1,76 @@
+### General
+This help addon is intended as short reference, for full detail, refer to
+https://code.jsoftware.com/wiki/NuVoc
+---
+  Help
+Usage: [x] help y prints help on case-insensitive search term y
+y is a case-insensitive search term prints help on xxx
+If y is boxed: <'Section' or 'Section';'page term'
+Use other character than . if . is in the page search term.  
+
+Search for term preceded by 2 spaces to guarantee retrieving only the primitive page.
+
+x : level of detail:
+ - omitted or 0: only header NYI
+ - 1: full page [default for now]
+ - 2: full page and references NYI
+---
+  Parts of speech
+N Noun       : Data of different {  Data-types}; represented by x or y, e.g. 2 3, "abc"
+V Verb       : Represented by u or v; used as monad (u y), or dyad (x u y) e.g. +, {::
+               Operates on nouns and returns a noun
+A Adverb     : Operates on one noun or verb, returns any type, e.g / in +/, name~ 
+C Conjunction: Operates on two nouns or verbs, returns any type, e.g. @ in -@* or %:@2
+
+All nouns are multi-dimensional rectangular arrays, with a shape indicating their length along each axis, which is querried with {  $} y. The length of the shape (#@$ y) is called {  Rank} of y.
+
+---
+  Rank
+Nouns have a rank: #@$ y
+
+Verbs operate on a suffix of the axes of y, depending on their verb rank.
+Set verb rank with {  u"n  u"v}; query with {  u b.0}.
+
+...WIP...
+---
+  Data-types
+--
+
+### Arithmetic
+---
+V  + 0 0 0 ; Conjugate Add; numbers
+  2j_3 = + 2j3
+     5 = 2 + 3
+---
+V  - 0 0 0 ; Negate Subtract; numbers
+  _3 5 -: - 3 _5
+  2 = 5 - 3
+---
+V  * 0 0 0 ; Sign Multiply; numbers
+  _1 _1 0 1 1 -: * _3 _1 0 10 100
+  6 = 2 * 3
+---
+A  /  ? ? ? ; Insert Table; dyad
+
+### Foreigns
+---
+V  0!:n Loading of script y; with n e. i. 5
+  Consider using {  load} or {  loadd} from {### stdlib}
+  0!:0  : Load boxed filename y; stop     on error, no display
+  0!:1  : Load boxed filename y; stop     on error, display each line
+  0!:10 : Load boxed filename y; continue on error, no display
+  0!:11 : Load boxed filename y; continue on error, display each line
+
+  0!:100: Script y as unboxed literal; stop     on error, no display
+  0!:101: Script y as unboxed literal; stop     on error, display each line
+  0!:110: Script y as unboxed literal; continue on error, no display
+  0!:111: Script y as unboxed literal; continue on error, display each line
+
+  0!:2  : Assert each non-assignment line; display lines, and stop on assertion error.
+  0!:3  : Same as {1!:2} but return 0 if any assertion fails. No error display
+  0!:4  : Same as {1!:3} but display results of each line.
+---
+### Standard Library ### stdlib
+---
+  load loadd
+---
